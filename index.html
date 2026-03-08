@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ink&Fold Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    /* General body styling */
+    body {
+        font-family: 'Bodoni Moda', serif;
+        margin: 0;
+        padding: 0;
+        background-color: #fafafa;
+        color: #333;
+        scroll-behavior: smooth;
+    }
+    a { text-decoration: none; }
+
+    /* Header & Hero */
+    header {
+        position: relative;
+        height: 350px;
+        background: linear-gradient(rgba(255,255,255,0.6), rgba(255,255,255,0.3)), url('https://picsum.photos/1920/500?blur=2') center/cover no-repeat;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: #111;
+    }
+    header h1 {
+        font-size: 4em;
+        margin: 0;
+    }
+    header p {
+        font-size: 1.5em;
+        margin-top: 0.5em;
+    }
+    header button {
+        margin-top: 1em;
+        padding: 0.8em 2em;
+        font-size: 1em;
+        background: #0070ba;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(255,255,255,0.95);
+        display: flex;
+        justify-content: center;
+        padding: 1em 0;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        z-index: 1000;
+    }
+    nav a {
+        margin: 0 1.5em;
+        font-weight: bold;
+        color: #333;
+    }
+
+    /* Sections & separators */
+    section {
+        max-width: 1200px;
+        margin: 2em auto;
+        padding: 2em 1em;
+    }
+    .separator {
+        height: 50px;
+        background: linear-gradient(to right, #fff, #f1f1f1);
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 50%);
+    }
+
+    /* Pricing Cards */
+    .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+        gap: 1.5em;
+    }
+    .pricing-card {
+        background: #fff;
+        padding: 2em;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        text-align: center;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .pricing-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    .pricing-card h3 {
+        margin-top: 0;
+        font-size: 1.7em;
+    }
+    .paypal-button {
+        display: inline-block;
+        margin-top: 1em;
+        padding: 0.6em 1.2em;
+        background: #0070ba;
+        color: #fff;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* Order Form */
+    .order-form {
+        background: #fff;
+        padding: 2em;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+    .order-form label {
+        display: block;
+        margin: 1em 0 0.5em;
+        font-weight: bold;
+    }
+    .order-form input, .order-form textarea, .order-form select {
+        width: 100%;
+        padding: 0.6em;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 1em;
+    }
+    .order-form button {
+        margin-top: 1.5em;
+        padding: 0.8em 1.5em;
+        font-size: 1em;
+        background: #0070ba;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+    .conditional { display: none; }
+
+    /* FAQ */
+    .faq-item { margin-bottom: 1em; }
+    .faq-question {
+        font-weight: bold;
+        cursor: pointer;
+        padding: 0.8em 1em;
+        background: #eaeaea;
+        border-radius: 6px;
+    }
+    .faq-answer {
+        display: none;
+        padding: 0.5em 1em;
+        background: #f9f9f9;
+        border-left: 3px solid #0070ba;
+        border-radius: 0 6px 6px 6px;
+        margin-top: 0.3em;
+    }
+</style>
+</head>
+<body>
+
+<nav>
+    <a href="#pricing">Pricing</a>
+    <a href="#order">Order</a>
+    <a href="#faq">FAQs</a>
+</nav>
+
+<header>
+    <h1>Ink&Fold Studio</h1>
+    <p>Handmade Cards, Personalized Just for You!</p>
+    <button onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Order Your Card</button>
+</header>
+
+<section id="pricing">
+    <h2 style="text-align:center;">Pricing</h2>
+    <div class="pricing-grid">
+        <div class="pricing-card">
+            <h3>Ready-Made Handmade</h3>
+            <p>Pre-designed front cover. Inside blank.</p>
+            <p>£2.50 + postage</p>
+            <a href="#" class="paypal-button">Buy Now</a>
+        </div>
+        <div class="pricing-card">
+            <h3>Basic Personalized</h3>
+            <p>3–5 words on front cover. Full color.</p>
+            <p>£3 + postage<br>Extra word +50p</p>
+            <a href="#" class="paypal-button">Buy Now</a>
+        </div>
+        <div class="pricing-card">
+            <h3>Personalized + Drawing</h3>
+            <p>3–5 words + one custom drawing.</p>
+            <p>£4 + postage<br>Extra word +50p</p>
+            <a href="#" class="paypal-button">Buy Now</a>
+        </div>
+        <div class="pricing-card">
+            <h3>Premium Bundle</h3>
+            <p>5 cards, mix of types. Order 1 month in advance.</p>
+            <p>£14–15 + postage</p>
+            <a href="#" class="paypal-button">Buy Now</a>
+        </div>
+    </div>
+</section>
+
+<div class="separator"></div>
+
+<section id="order">
+    <h2 style="text-align:center;">Place Your Order</h2>
+    <form class="order-form" id="orderForm" action="mailto:youremail@outlook.com" method="post" enctype="text/plain">
+        <label for="cardType">Select Card Type</label>
+        <select id="cardType" name="cardType">
+            <option value="">--Select--</option>
+            <option value="ready">Ready-Made Handmade</option>
+            <option value="basic">Basic Personalized</option>
+            <option value="drawing">Personalized + Drawing</option>
+            <option value="bundle">Premium Bundle</option>
+        </select>
+
+        <div id="wordsBox" class="conditional">
+            <label for="cardWords">Enter your words (3–5 words)</label>
+            <input type="text" id="cardWords" name="cardWords">
+        </div>
+        <div id="drawingBox" class="conditional">
+            <label for="cardDrawing">Describe your personalized drawing</label>
+            <input type="text" id="cardDrawing" name="cardDrawing">
+        </div>
+        <div id="bundleBox" class="conditional">
+            <label for="bundleDetails">Describe the types of cards in your bundle</label>
+            <textarea id="bundleDetails" name="bundleDetails"></textarea>
+        </div>
+
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="name">
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email">
+
+        <label for="address">Delivery Address</label>
+        <textarea id="address" name="address"></textarea>
+
+        <label for="message">Optional inside message</label>
+        <textarea id="message" name="message"></textarea>
+
+        <button type="submit">Submit Order</button>
+    </form>
+</section>
+
+<div class="separator"></div>
+
+<section id="faq">
+    <h2 style="text-align:center;">FAQs</h2>
+    <div class="faq-item">
+        <div class="faq-question">How will my card be delivered?</div>
+        <div class="faq-answer">Cards are sent via postal service to the address you provide.</div>
+    </div>
+    <div class="faq-item">
+        <div class="faq-question">When should I place my order?</div>
+        <div class="faq-answer">Normal cards: At least 2 weeks in advance. Premium bundles: At least 1 month in advance.</div>
+    </div>
+    <div class="faq-item">
+        <div class="faq-question">What if my card doesn’t arrive?</div>
+        <div class="faq-answer">Buyer guarantee: Full refund if your card fails to reach you.</div>
+    </div>
+    <div class="faq-item">
+        <div class="faq-question">Can I customize my card?</div>
+        <div class="faq-answer">Yes! You can select words for the front cover, and for personalized drawings, describe something unique for the recipient.</div>
+    </div>
+</section>
+
+<script>
+    // Conditional order form
+    const cardTypeSelect = document.getElementById('cardType');
+    const wordsBox = document.getElementById('wordsBox');
+    const drawingBox = document.getElementById('drawingBox');
+    const bundleBox = document.getElementById('bundleBox');
+
+    cardTypeSelect.addEventListener('change', () => {
+        const value = cardTypeSelect.value;
+        wordsBox.style.display = 'none';
+        drawingBox.style.display = 'none';
+        bundleBox.style.display = 'none';
+        if (value === 'basic') wordsBox.style.display = 'block';
+        else if (value === 'drawing') { wordsBox.style.display = 'block'; drawingBox.style.display = 'block'; }
+        else if (value === 'bundle') bundleBox.style.display = 'block';
+    });
+
+    // FAQ collapsible
+    const faqs = document.querySelectorAll('.faq-question');
+    faqs.forEach(faq => {
+        faq.addEventListener('click', () => {
+            const answer = faq.nextElementSibling;
+            answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
+        });
+    });
+</script>
+
+</body>
+</html>
